@@ -16,15 +16,7 @@ public class Document {
         elements.add(element);
     }
 
-    public String render() {
-
-        StringBuilder result = new StringBuilder();
-
-        for (DocumentElement element : elements) {
-            result.append(element.render());
-            result.append("\n");
-        }
-
-        return result.toString();
+    public List<DocumentElement> getElements() {
+        return elements;
     }
 }

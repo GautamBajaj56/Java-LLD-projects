@@ -1,5 +1,10 @@
-com/lld/documenteditor/ImageElement.class
-com/lld/documenteditor/Main.class
+com/lld/documenteditor/FileStorage.class
 com/lld/documenteditor/DocumentEditor.class
 com/lld/documenteditor/DocumentElement.class
+com/lld/documenteditor/Persistence.class
+com/lld/documenteditor/ImageElement.class
+com/lld/documenteditor/Document.class
+com/lld/documenteditor/Main.class
+com/lld/documenteditor/DocumentRenderer.class
 com/lld/documenteditor/TextElement.class
+com/lld/documenteditor/DBStorage.class

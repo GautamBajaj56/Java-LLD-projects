@@ -5,22 +5,24 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Choose storage implementation
-        Persistence persistence = new FileStorage();
-
-        // Create editor
-        DocumentEditor editor = new DocumentEditor(persistence);
+        // Create core objects
+        Document document = new Document();
+        DocumentEditor editor = new DocumentEditor(document);
+        DocumentRenderer renderer = new DocumentRenderer();
 
         // Add elements
         editor.addText("Hello World");
         editor.addImage("photo.png");
         editor.addText("This is my first Document Editor.");
 
-        // Render
-        System.out.println("Rendered Document:");
-        System.out.println(editor.renderDocument());
+        // Render document
+        String renderedContent = renderer.render(document);
 
-        // Save
-        editor.save();
+        System.out.println("Rendered Document:");
+        System.out.println(renderedContent);
+
+        // Save document
+        Persistence persistence = new FileStorage();
+        persistence.save(renderedContent);
     }
 }
