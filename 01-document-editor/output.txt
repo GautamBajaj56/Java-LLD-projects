@@ -1,0 +1,3 @@
+Hello World
+[Image: photo.png]
+This is my first Document Editor.
