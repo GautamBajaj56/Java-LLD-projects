@@ -14,11 +14,22 @@ public class Main {
         editor.addImage("photo.png");
         editor.addText("This is my first Document Editor.");
 
-        // Render document
+        // First render
         String renderedContent = editor.renderDocument();
 
-        System.out.println("Rendered Document:");
+        System.out.println("First Render:");
         System.out.println(renderedContent);
+
+        // Second render - should use cached content
+        System.out.println("Second Render (Cached):");
+        System.out.println(editor.renderDocument());
+
+        // Modify document after rendering
+        editor.addText("This text was added later.");
+
+        // Third render - cache should be invalidated
+        System.out.println("Third Render (After Modification):");
+        System.out.println(editor.renderDocument());
 
         // Save document
         try {

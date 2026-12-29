@@ -7,10 +7,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 
-
 public class DocumentEditor {
 
     private List<String> content;
+    private String renderedDocument = "";
 
     public DocumentEditor() {
         content = new ArrayList<>();
@@ -18,13 +18,20 @@ public class DocumentEditor {
 
     public void addText(String text) {
         content.add(text);
+        renderedDocument = "";
     }
 
     public void addImage(String imagePath) {
         content.add(imagePath);
+        renderedDocument = "";
     }
 
     public String renderDocument() {
+
+        // Return cached content if available
+        if (!renderedDocument.isEmpty()) {
+            return renderedDocument;
+        }
 
         StringBuilder result = new StringBuilder();
 
@@ -42,7 +49,10 @@ public class DocumentEditor {
             result.append("\n");
         }
 
-        return result.toString();
+        // Store the newly rendered document in cache
+        renderedDocument = result.toString();
+
+        return renderedDocument;
     }
 
     public void saveToFile(String filePath) throws IOException {

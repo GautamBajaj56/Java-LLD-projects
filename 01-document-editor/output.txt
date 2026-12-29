@@ -1,3 +1,4 @@
 Hello World
 [Image: photo.png]
 This is my first Document Editor.
+This text was added later.

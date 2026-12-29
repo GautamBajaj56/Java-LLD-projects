@@ -1,2 +1,5 @@
+com/lld/documenteditor/ImageElement.class
 com/lld/documenteditor/Main.class
 com/lld/documenteditor/DocumentEditor.class
+com/lld/documenteditor/DocumentElement.class
+com/lld/documenteditor/TextElement.class
