@@ -1,64 +1,30 @@
 
 package com.lld.documenteditor;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.io.IOException;
-
 public class DocumentEditor {
 
-    private List<String> content;
-    private String renderedDocument = "";
+    private Document document;
+    private Persistence persistence;
 
-    public DocumentEditor() {
-        content = new ArrayList<>();
+    public DocumentEditor(Persistence persistence) {
+        this.document = new Document();
+        this.persistence = persistence;
     }
 
     public void addText(String text) {
-        content.add(text);
-        renderedDocument = "";
+        document.addElement(new TextElement(text));
     }
 
     public void addImage(String imagePath) {
-        content.add(imagePath);
-        renderedDocument = "";
+        document.addElement(new ImageElement(imagePath));
     }
 
     public String renderDocument() {
-
-        // Return cached content if available
-        if (!renderedDocument.isEmpty()) {
-            return renderedDocument;
-        }
-
-        StringBuilder result = new StringBuilder();
-
-        for (String element : content) {
-
-            if (element.toLowerCase().endsWith(".jpg")
-                    || element.toLowerCase().endsWith(".jpeg")
-                    || element.toLowerCase().endsWith(".png")) {
-
-                result.append("[Image: ").append(element).append("]");
-            } else {
-                result.append(element);
-            }
-
-            result.append("\n");
-        }
-
-        // Store the newly rendered document in cache
-        renderedDocument = result.toString();
-
-        return renderedDocument;
+        return document.render();
     }
 
-    public void saveToFile(String filePath) throws IOException {
-
+    public void save() {
         String renderedContent = renderDocument();
-
-        Files.writeString(Path.of(filePath), renderedContent);
+        persistence.save(renderedContent);
     }
 }
